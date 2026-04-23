@@ -1,0 +1,78 @@
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg-surface);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      circle at top right,
+      var(--color-card-glow-primary),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at top left,
+      var(--color-card-glow-soft),
+      transparent 28%
+    );
+}
+
+.wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  height: 100%;
+}
+
+.header {
+  gap: var(--space-sm);
+}
+
+.headerMain {
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  margin: 0;
+}
+
+.rightSection {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1;
+}
+
+:global(:root[data-larger-text]) .title {
+  font-size: var(--font-size-xl);
+}
+
+:global(:root[data-larger-tap-targets]) .rightSection :global(button) {
+  min-height: 3rem;
+}
+
+:global(:root[data-high-contrast]) .card {
+  border-width: 0.125rem;
+  box-shadow: none;
+}
+
+:global(:root[data-high-contrast]) .glow {
+  display: none;
+}

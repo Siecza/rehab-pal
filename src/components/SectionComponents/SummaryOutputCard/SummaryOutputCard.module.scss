@@ -1,0 +1,217 @@
+.card {
+  height: 100%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: min-height 0.35s ease;
+}
+
+.contentEmpty {
+  min-height: 12rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.summaryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-primary) 12%, transparent),
+    transparent
+  );
+
+  border: 0.0625rem solid
+    color-mix(in srgb, var(--color-primary) 25%, var(--color-border));
+}
+
+.contentExpanded {
+  min-height: 28rem;
+}
+
+.loadedState {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  animation: summaryReveal 0.45s ease;
+  transform-origin: top center;
+}
+
+.dateLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.heroBlock {
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-soft);
+  border: 0.0625rem solid var(--color-border);
+}
+
+.heroTitle {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.heroText {
+  font-size: var(--font-size-md);
+  line-height: 1.8;
+  color: var(--color-text-primary);
+}
+
+.metricsSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.sectionHeading {
+  align-items: center;
+}
+
+.sectionLabel {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.metricCard {
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  border: 0.0625rem solid var(--color-border);
+}
+
+.metricLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.metricValue {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-top: 0.125rem;
+}
+
+.detailBlock {
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  border: 0.0625rem solid var(--color-border);
+  height: 100%;
+}
+
+.detailHeader {
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+.iconWrap {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-subtle);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.detailTitle {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.detailText {
+  font-size: var(--font-size-md);
+  line-height: 1.7;
+  color: var(--color-text-primary);
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 8rem;
+  text-align: center;
+  animation: emptyFadeIn 0.25s ease;
+}
+
+.emptyTitle {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.emptyText {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  max-width: 34rem;
+}
+
+.loadingState {
+  min-height: 18rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  text-align: center;
+  animation: emptyFadeIn 0.25s ease;
+}
+
+.loadingTitle {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.loadingText {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  max-width: 30rem;
+}
+
+.summaryTopRow {
+  margin-bottom: var(--space-sm);
+  align-items: center;
+}
+
+@keyframes summaryReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-0.5rem) scaleY(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes emptyFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

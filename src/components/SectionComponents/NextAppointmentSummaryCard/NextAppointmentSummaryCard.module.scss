@@ -1,0 +1,113 @@
+.card {
+  min-width: 28rem;
+  max-width: 40rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    135deg,
+    rgba(47, 141, 228, 0.08) 0%,
+    rgba(47, 141, 228, 0.03) 100%
+  );
+  border: 0.0625rem solid rgba(47, 141, 228, 0.1);
+}
+
+.inner {
+  width: 100%;
+}
+
+.left {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.right {
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+.metaRow {
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+}
+
+.icon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.metaText {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.withText {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.statusBadge {
+  text-transform: capitalize;
+}
+
+:global(:root[data-larger-text]) .title {
+  font-size: var(--font-size-md);
+}
+
+:global(:root[data-larger-text]) .metaText,
+:global(:root[data-larger-text]) .withText {
+  font-size: var(--font-size-md);
+}
+
+:global(:root[data-larger-tap-targets]) .card {
+  padding: 1rem 1.125rem;
+}
+
+:global(:root[data-larger-tap-targets]) .right :global(.mantine-Badge-root) {
+  min-height: 2.25rem;
+  padding-inline: 0.85rem;
+}
+
+:global(:root[data-reduce-motion]) .card {
+  transition: none !important;
+}
+
+:global(:root[data-high-contrast]) .card {
+  background: var(--color-bg-surface);
+  border: 0.125rem solid var(--color-border-strong);
+  box-shadow: none;
+}
+
+:global(:root[data-high-contrast]) .icon {
+  color: var(--color-text-primary);
+}
+
+:global(:root[data-high-contrast]) .right :global(.mantine-Badge-root) {
+  border: 0.125rem solid currentColor;
+}
+
+@media (max-width: 75rem) {
+  .card {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .inner {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

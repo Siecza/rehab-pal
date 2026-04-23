@@ -1,0 +1,47 @@
+.button {
+  background: var(--color-button-bg);
+  color: var(--color-button-text);
+  border: 0.0625rem solid var(--color-button-border);
+
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-pill);
+
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease,
+    border-color 160ms ease, color 160ms ease;
+}
+
+.button:hover {
+  background: var(--color-button-bg-hover);
+  transform: translateY(-0.0625rem);
+}
+
+.button:active {
+  background: var(--color-button-bg-active);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 48rem) {
+  .button {
+    font-size: var(--font-size-sm);
+    padding-inline: 0.875rem;
+    min-height: 2.5rem;
+  }
+}
+
+:global(:root[data-larger-tap-targets]) .button {
+  min-height: 3rem;
+  padding-inline: 1.125rem;
+}
+
+:global(:root[data-larger-text]) .button {
+  font-size: var(--font-size-md);
+}
+
+:global(:root[data-reduce-motion]) .button:hover {
+  transform: none;
+}

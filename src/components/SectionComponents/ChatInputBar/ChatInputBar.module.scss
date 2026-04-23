@@ -1,0 +1,25 @@
+.wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+  
+  .input {
+    flex: 1;
+  }
+  
+  .input :global(.mantine-TextInput-input) {
+    height: 3rem;
+    border-radius: var(--radius-md);
+  }
+  
+  .sendButton {
+    min-width: 6rem;
+    flex-shrink: 0;
+  }
+  
+  @media (max-width: 48rem) {
+    .sendButton {
+      min-width: 5rem;
+    }
+  }

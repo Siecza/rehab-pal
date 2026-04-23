@@ -1,0 +1,51 @@
+.card {
+  height: 44rem;
+  max-height: 44rem;
+}
+
+.cardWrapper {
+  height: 100%;
+}
+
+.cardContent {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.messagesArea {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: var(--space-xs);
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+}
+
+.inputBar {
+  flex-shrink: 0;
+  padding-top: var(--space-md);
+  border-top: 0.0625rem solid var(--color-border);
+  background: var(--color-bg-surface);
+}
+
+@media (max-width: 48rem) {
+  .card {
+    height: 34rem;
+    max-height: 34rem;
+  }
+}

@@ -1,0 +1,103 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-pill);
+
+  background: var(--color-topbar-button-bg);
+  border: 0.0625rem solid var(--color-border);
+
+  color: var(--color-text-primary);
+
+  transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.iconButton:hover {
+  background: var(--color-topbar-button-hover);
+  transform: translateY(-1px);
+}
+
+.iconButtonOpened {
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.iconButtonUnread {
+  position: relative;
+  box-shadow: 0 0 0 2px rgba(47, 141, 228, 0.2),
+    0 0.5rem 1rem var(--color-shadow-card);
+
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(47, 141, 228, 0.25),
+      0 0.5rem 1rem var(--color-shadow-card);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(47, 141, 228, 0),
+      0 0.5rem 1rem var(--color-shadow-card);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(47, 141, 228, 0),
+      0 0.5rem 1rem var(--color-shadow-card);
+  }
+}
+
+.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.closed {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+}
+
+.portalDropdown {
+  position: fixed;
+  z-index: 9999;
+
+  animation: dropdownIn 0.2s ease forwards;
+  transform-origin: top right;
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+:global(:root[data-larger-tap-targets]) .iconButton {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+:global(:root[data-reduce-motion]) .iconButton,
+:global(:root[data-reduce-motion]) .portalDropdown,
+:global(:root[data-reduce-motion]) .iconButtonUnread {
+  transition: none !important;
+  animation: none !important;
+}
+
+:global(:root[data-reduce-motion]) .iconButton:hover {
+  transform: none !important;
+}
+
+:global(:root[data-reduce-motion]) .portalDropdown {
+  animation: none !important;
+}

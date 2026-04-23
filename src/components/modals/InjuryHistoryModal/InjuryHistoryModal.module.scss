@@ -1,0 +1,83 @@
+.wrapper {
+    padding-top: var(--space-xs);
+  }
+  
+  .addNoteCard,
+  .historyCard {
+    background: var(--color-bg-muted);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+  }
+  
+  .sectionTitle {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+  }
+  
+  .helperText {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-base);
+  }
+  
+  .textarea {
+    border-radius: var(--radius-md);
+    background: var(--color-bg-surface);
+    color: var(--color-input-text);
+    border: 0.0625rem solid var(--color-border);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  
+  .textarea::placeholder {
+    color: var(--color-input-placeholder);
+  }
+  
+  .textarea:focus {
+    border-color: var(--color-input-border-focus);
+    box-shadow: 0 0 0 0.125rem var(--color-input-focus-ring);
+  }
+  
+  .emptyState {
+    font-size: var(--font-size-md);
+    color: var(--color-text-secondary);
+  }
+  
+  .noteItem {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-surface);
+    border: 0.0625rem solid var(--color-border);
+  }
+  
+  .noteMeta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+  
+  .noteDate {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+  }
+  
+  .noteAuthor {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .noteText {
+    font-size: var(--font-size-md);
+    color: var(--color-text-primary);
+    line-height: var(--line-height-base);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }

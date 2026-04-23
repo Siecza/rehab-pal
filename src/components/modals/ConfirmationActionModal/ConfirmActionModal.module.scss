@@ -1,0 +1,13 @@
+.content {
+  padding-top: var(--space-xs);
+}
+
+.message {
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+}
+
+:global(:root[data-larger-text]) .message {
+  font-size: var(--font-size-lg);
+}

@@ -1,0 +1,235 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.highlightBox {
+  padding: var(--space-lg);
+  border-radius: var(--radius-xl);
+  border: 0.0625rem solid var(--color-border);
+  background: var(--color-surface-muted);
+  box-shadow: inset 0 0 0 0.0625rem rgba(255, 255, 255, 0.03);
+}
+
+.accentUpcoming {
+  background: linear-gradient(
+    135deg,
+    rgba(245, 158, 11, 0.1) 0%,
+    rgba(245, 158, 11, 0.04) 100%
+  );
+  border-color: rgba(245, 158, 11, 0.28);
+  box-shadow: inset 0 0 0 0.0625rem rgba(245, 158, 11, 0.06);
+}
+
+.accentCompleted {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.1) 0%,
+    rgba(16, 185, 129, 0.04) 100%
+  );
+  border-color: rgba(16, 185, 129, 0.3);
+  box-shadow: inset 0 0 0 0.0625rem rgba(16, 185, 129, 0.08);
+}
+
+.accentCancelled {
+  background: linear-gradient(
+    135deg,
+    rgba(239, 68, 68, 0.1) 0%,
+    rgba(239, 68, 68, 0.04) 100%
+  );
+  border-color: rgba(239, 68, 68, 0.28);
+  box-shadow: inset 0 0 0 0.0625rem rgba(239, 68, 68, 0.06);
+}
+
+.accentRescheduled {
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.1) 0%,
+    rgba(59, 130, 246, 0.04) 100%
+  );
+  border-color: rgba(59, 130, 246, 0.28);
+  box-shadow: inset 0 0 0 0.0625rem rgba(59, 130, 246, 0.06);
+}
+
+.topRow {
+  gap: var(--space-md);
+}
+
+.appointmentType {
+  font-size: 1.75rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: 1.25;
+}
+
+.withRow {
+  margin-top: var(--space-sm);
+  align-items: center;
+}
+
+.iconWrap {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.withText {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.statusUpcoming {
+  color: #b7791f;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.statusCompleted {
+  color: #15803d;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.statusCancelled {
+  color: #b91c1c;
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.statusRescheduled {
+  color: #1d4ed8;
+  background: rgba(59, 130, 246, 0.14);
+}
+
+.detailsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: 0 1rem;
+}
+
+.detailRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.detailLabel {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+}
+
+.detailValue {
+  font-size: 1.15rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  text-align: right;
+}
+
+.notesCard {
+  padding: var(--space-md);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-muted);
+  border: 0.0625rem solid var(--color-border);
+  box-shadow: inset 0 0 0 0.0625rem rgba(255, 255, 255, 0.03);
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.notesLabel {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.notesValue {
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: 1.55;
+}
+
+@media (max-width: 48rem) {
+  .wrapper {
+    gap: var(--space-md);
+  }
+
+  .highlightBox {
+    padding: var(--space-md);
+    border-radius: var(--radius-lg);
+  }
+
+  .topRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .appointmentType {
+    font-size: 1.2rem;
+  }
+
+  .withText {
+    font-size: var(--font-size-sm);
+  }
+
+  .statusPill {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.78rem;
+  }
+
+  .detailsGrid {
+    padding: 0;
+    gap: var(--space-sm);
+  }
+
+  .detailRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  .detailLabel {
+    font-size: var(--font-size-sm);
+  }
+
+  .detailValue {
+    text-align: left;
+    font-size: 1rem;
+  }
+
+  .notesCard {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.85rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .notesLabel {
+    font-size: var(--font-size-sm);
+  }
+
+  .notesValue {
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+}

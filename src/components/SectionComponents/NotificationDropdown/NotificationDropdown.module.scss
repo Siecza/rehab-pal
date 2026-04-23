@@ -1,0 +1,30 @@
+.dropdown {
+  max-height: 26.25rem;
+  overflow-y: auto;
+  padding: var(--space-sm);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  border: 0.0625rem solid var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+.header {
+  margin-bottom: var(--space-xs);
+}
+
+.clear {
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+  transition: opacity 0.18s ease;
+}
+
+.clear:hover {
+  opacity: 0.8;
+}
+
+.empty {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  padding: var(--space-sm) var(--space-2xs) var(--space-2xs);
+}

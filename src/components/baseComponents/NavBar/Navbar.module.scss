@@ -1,0 +1,266 @@
+.navbar {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-lg) var(--space-md);
+  overflow: hidden;
+  background: radial-gradient(
+      circle at top left,
+      var(--color-sidebar-overlay-strong),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      var(--color-sidebar-overlay-soft),
+      transparent 24%
+    ),
+    linear-gradient(
+      180deg,
+      var(--color-sidebar-gradient-start) 0%,
+      var(--color-sidebar-gradient-end) 100%
+    );
+}
+
+.navbarGlow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--color-sidebar-glow-top) 0%,
+    var(--color-sidebar-glow-bottom) 22%
+  );
+}
+
+.navbarMain {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.logoBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.logoSection {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0 var(--space-xs);
+}
+
+.logoCircle {
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-sidebar-logo-circle-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.16),
+    inset 0 0 0 0.0625rem rgba(255, 255, 255, 0.65);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.logoSection:hover .logoCircle {
+  transform: translateY(-0.0625rem) scale(1.02);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.2),
+    inset 0 0 0 0.0625rem rgba(255, 255, 255, 0.75);
+}
+
+.logo {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.logoText {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-sidebar-text);
+  letter-spacing: 0.01em;
+}
+
+.logoDivider,
+.sectionDivider {
+  width: 100%;
+  height: 0.0625rem;
+  background: linear-gradient(
+    90deg,
+    var(--color-sidebar-divider-soft) 0%,
+    var(--color-sidebar-divider-strong) 20%,
+    var(--color-sidebar-divider-strong) 80%,
+    var(--color-sidebar-divider-soft) 100%
+  );
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.link {
+  width: 100%;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: inherit;
+}
+
+.linkInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0.78rem 0.9rem;
+  border-radius: var(--radius-md);
+  transition: background 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.link:hover .linkInner {
+  background: var(--color-sidebar-link-hover);
+  box-shadow: inset 0 0 0 0.0625rem var(--color-sidebar-link-hover-border);
+}
+
+.linkActive .linkInner {
+  background: var(--color-sidebar-link-active);
+  box-shadow: inset 0 0 0 0.0625rem var(--color-sidebar-link-active-border);
+}
+
+.activeIndicator {
+  position: absolute;
+  left: -0.7rem;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0.7);
+  width: 0.24rem;
+  height: 60%;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.linkActive .activeIndicator {
+  background: var(--color-bg-surface);
+  transform: translateY(-50%) scaleY(1);
+}
+
+.linkLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.linkIcon {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--color-sidebar-text);
+  opacity: 0.92;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.link:hover .linkIcon {
+  transform: scale(1.06);
+  opacity: 1;
+}
+
+.linkLabel {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-sidebar-text);
+}
+
+.adminSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.sectionTitle {
+  padding: 0 var(--space-xs);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-sidebar-section-title);
+}
+
+.linkInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0.78rem 0.9rem;
+  border-radius: var(--radius-md);
+  transition: background 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+:global(:root[data-larger-tap-targets]) .linkInner {
+  min-height: 3.25rem;
+  padding: 0.95rem 1rem;
+}
+
+:global(:root[data-larger-text]) .logoText,
+:global(:root[data-larger-text]) .linkLabel,
+:global(:root[data-larger-text]) .sectionTitle {
+  font-size: var(--font-size-lg);
+}
+
+:global(:root[data-reduce-motion]) .logoCircle,
+:global(:root[data-reduce-motion]) .linkInner,
+:global(:root[data-reduce-motion]) .linkIcon {
+  transition: none !important;
+}
+
+:global(:root[data-reduce-motion]) .logoSection:hover .logoCircle,
+:global(:root[data-reduce-motion]) .link:hover .linkIcon {
+  transform: none !important;
+}
+
+:global(:root[data-high-contrast]) .navbar {
+  background: var(--color-sidebar-gradient-start);
+}
+
+:global(:root[data-high-contrast]) .navbarGlow {
+  display: none;
+}
+
+:global(:root[data-high-contrast]) .logoCircle {
+  box-shadow: none;
+  border: 0.125rem solid var(--color-sidebar-logo-circle-border);
+}
+
+:global(:root[data-high-contrast]) .linkInner {
+  border: 0.125rem solid transparent;
+}
+
+:global(:root[data-high-contrast]) .link:hover .linkInner {
+  box-shadow: none;
+  border-color: var(--color-sidebar-link-hover-border);
+}
+
+:global(:root[data-high-contrast]) .linkActive .linkInner {
+  box-shadow: none;
+  border-color: var(--color-sidebar-link-active-border);
+}
+
+:global(:root[data-high-contrast]) .activeIndicator {
+  background: var(--color-sidebar-text);
+}
+
+:global(:root[data-high-contrast]) .logoDivider,
+:global(:root[data-high-contrast]) .sectionDivider {
+  background: var(--color-sidebar-divider-strong);
+}
+
+:global(:root[data-high-contrast]) .navbar {
+  border-right: 0.125rem solid var(--color-sidebar-divider-strong);
+}
+
+:global(:root[data-high-contrast]) .navbar {
+  background: var(--color-sidebar-gradient-start);
+  box-shadow: none;
+}

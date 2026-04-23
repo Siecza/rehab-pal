@@ -1,0 +1,33 @@
+.wrapper {
+  width: 100%;
+}
+
+.leftColumn {
+  height: 44rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.selectedDayCard {
+  max-height: 16rem;
+}
+
+.calendar {
+  flex: 1 1 auto;
+  min-height: 26.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 48rem) {
+  .leftColumn {
+    height: auto;
+  }
+
+  .calendar,
+  .selectedDayCard {
+    flex: none;
+  }
+}

@@ -1,0 +1,201 @@
+.wrapper {
+  width: 100%;
+}
+
+.trendsCardWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.appointmentRow {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-muted);
+  border: 0.0625rem solid var(--color-border);
+}
+
+.appointmentTime {
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.appointmentMeta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-top: 0.1rem;
+}
+
+.appointmentsScrollArea {
+  max-height: 34rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(47, 141, 228, 0.45) transparent;
+}
+
+.appointmentsScrollArea::-webkit-scrollbar {
+  width: 0.5rem;
+}
+
+.appointmentsScrollArea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.appointmentsScrollArea::-webkit-scrollbar-thumb {
+  background: rgba(47, 141, 228, 0.38);
+  border-radius: 999rem;
+}
+
+.appointmentsScrollArea::-webkit-scrollbar-thumb:hover {
+  background: rgba(47, 141, 228, 0.55);
+}
+
+.selectInput {
+  border-radius: var(--radius-md);
+  background: var(--color-input-bg);
+  color: var(--color-input-text);
+  border: 0.0625rem solid var(--color-input-border);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.selectInput::placeholder {
+  color: var(--color-input-placeholder);
+}
+
+.selectInput:focus,
+.selectInput:focus-within {
+  border-color: var(--color-input-border-focus);
+  box-shadow: 0 0 0 0.1875rem var(--color-input-focus-ring);
+}
+
+.selectDropdown {
+  background: var(--color-bg-surface);
+  border: 0.0625rem solid var(--color-border);
+}
+
+.selectOption {
+  color: var(--color-text-primary);
+}
+
+.rowCompleted {
+  border: 1px solid rgba(34, 197, 94, 0.5);
+}
+
+.rowUpcoming {
+  border: 1px solid rgba(234, 179, 8, 0.4);
+}
+
+.rowRescheduled {
+  border: 1px solid rgba(59, 130, 246, 0.5);
+}
+
+.rowCancelled {
+  border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+.completeButton {
+  width: 100%;
+  margin-top: 0.55rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-md);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  background: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+  transition: all 0.2s ease;
+}
+
+.completeButton:hover {
+  background: rgba(34, 197, 94, 0.2);
+}
+
+.completeButtonUrgent {
+  border-color: rgba(234, 179, 8, 0.7);
+  background: rgba(234, 179, 8, 0.15);
+  color: #eab308;
+  animation: pulseWarning 1.5s infinite;
+}
+
+.appointmentTopRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.badgeGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.statusUpcoming {
+  background: rgba(234, 179, 8, 0.12);
+  color: #eab308;
+}
+
+.statusCompleted {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+}
+
+.statusRescheduled {
+  background: rgba(59, 130, 246, 0.12);
+  color: #3b82f6;
+}
+
+.statusCancelled {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+.currentBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  background: rgba(47, 141, 228, 0.16);
+  color: var(--color-primary);
+  border: 1px solid rgba(47, 141, 228, 0.3);
+}
+
+.rowCurrent {
+  box-shadow: 0 0 0 1px rgba(47, 141, 228, 0.35);
+}
+
+@keyframes pulseWarning {
+  0% {
+    box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(234, 179, 8, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(234, 179, 8, 0);
+  }
+}

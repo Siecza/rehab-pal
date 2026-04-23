@@ -1,0 +1,109 @@
+.table {
+  --table-border-color: var(--color-border);
+  --table-striped-color: transparent;
+  --table-highlight-on-hover-color: transparent;
+  color: var(--color-text-primary);
+  width: 100%;
+}
+
+.table :global(thead tr) {
+  border-bottom: 0.0625rem solid var(--color-border);
+}
+
+.table :global(th) {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+  border-color: var(--color-border);
+  font-size: var(--font-size-md);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  white-space: nowrap;
+}
+
+.table :global(td) {
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+  font-size: var(--font-size-md);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  vertical-align: middle;
+}
+
+.table :global(tbody tr) {
+  transition: background-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.table :global(tbody tr:hover) {
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 4%,
+    var(--color-bg-muted)
+  );
+}
+
+.table :global(tbody tr:last-child td) {
+  border-bottom: none;
+}
+
+:global(:root[data-larger-tap-targets]) .table :global(tr) {
+  min-height: 3.25rem;
+}
+
+:global(:root[data-high-contrast]) .table :global(th),
+:global(:root[data-high-contrast]) .table :global(td) {
+  border-color: var(--color-border-strong);
+}
+
+@media (max-width: 48rem) {
+  .table :global(thead) {
+    display: none;
+  }
+
+  .table :global(tbody) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .table :global(tbody tr) {
+    display: block;
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-primary) 4%, var(--color-bg-surface)) 0%,
+      var(--color-bg-surface) 100%
+    );
+    box-shadow: var(--shadow-sm);
+    padding: 0.15rem 0;
+  }
+
+  .table :global(tbody td) {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-md);
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: none;
+    border-bottom: 0.0625rem solid var(--color-border);
+    text-align: right;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .table :global(tbody td:last-child) {
+    border-bottom: none;
+  }
+
+  .table :global(tbody td::before) {
+    content: attr(data-label);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-secondary);
+    text-align: left;
+    flex: 0 0 42%;
+    max-width: 42%;
+  }
+}

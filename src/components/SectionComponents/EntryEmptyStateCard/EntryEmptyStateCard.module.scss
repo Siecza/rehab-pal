@@ -1,0 +1,82 @@
+.card {
+  height: 100%;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--space-sm);
+  height: 100%;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.metaRow {
+  align-items: center;
+}
+
+.iconWrap {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(47, 141, 228, 0.1);
+  color: var(--color-primary);
+}
+
+.date {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+.statusRow {
+  align-items: center;
+}
+
+.statusIcon {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success {
+  background: rgba(22, 163, 74, 0.12);
+  color: var(--color-status-completed);
+}
+
+.empty {
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--color-text-secondary);
+}
+
+.statusText {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.helper {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-base);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-top: auto;
+  justify-content: flex-end;
+}

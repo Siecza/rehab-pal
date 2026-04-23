@@ -1,0 +1,25 @@
+import { lazy } from "react";
+
+export const MainLayout = lazy(() => import("../../templates/Layout/MainLayout/MainLayout"));
+export const PhysioDashboardPage = lazy(() => import("../../pages/PhysioDashboardPage/PhysioDashboardPage"));
+export const DashboardLayout = lazy(() => import("../../templates/Layout/DashboardLayout/DashboardLayout"));
+export const DashboardPage = lazy(() => import("../../pages/DashboardPage/DashboardPage"));
+export const ProfilePage = lazy(() => import("../../pages/ProfilePage/ProfilePage"));
+export const AppointmentPage = lazy(() => import("../../pages/AppointmentPage/AppointmentPage"));
+export const SettingsPage = lazy(() => import("../../pages/SettingsPage/SettingsPage"));
+export const LoginPage = lazy(() => import("../../pages/LoginPage/LoginPage"));
+export const UserManagementPage = lazy(() => import("../../pages/UserManagementPage/UserManagmentPage"));
+export const PatientDetailsPage = lazy(() => import("../../pages/PatientDetailsPage/PatientDetailsPage"));
+export const EntriesPage = lazy(() => import("../../pages/EntriesPage/EntriesPage"));
+export const SummariesPage = lazy(() => import("../../pages/SummariesPage/SummariesPage"));
+export const AuthenticatedUserTemplate = lazy(() => import("../../templates/AuthenticatedUserTemplate/AuthenticatedUserTemplate"));
+export const AnonymousUserTemplate = lazy(() => import("../../templates/AnonymousUserTemplate/AnonymousUserTemplate"));
+export const ClientManagementPage = lazy(() => import("../../pages/ClientManagementPage/ClientManagementPage"));
+export const RoleLandingPage = lazy(() => import("../RoleLandingPage"));
+export const PhysioDashboardLayout = lazy(() => import("../../templates/Layout/PhysioDashboardLayout/PhysioDashboardLayout"));
+export const EntriesLayout = lazy(() => import("../../templates/Layout/EntriesLayout/EntriesLayout"));
+export const SummariesLayout = lazy(() => import("../../templates/Layout/SummariesLayout/SummariesLayout"));
+export const AppointmentsLayout = lazy(() => import("../../templates/Layout/AppointmentsLayout/AppointmentsLayout"));
+export const UserLayout = lazy(() => import("../../templates/Layout/UserLayout/UserLayout"));
+export const UserManagementLayout = lazy(() => import("../../templates/Layout/UserManagementLayout/UserManagementLayout"));
+export const PracticeCalendarLayout = lazy(() => import("../../templates/Layout/PracticeCalendarLayout/PracticeCalendarLayout"));

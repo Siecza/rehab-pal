@@ -1,0 +1,67 @@
+.formCard {
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.inputLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-input-label);
+  margin-bottom: 0.375rem;
+}
+
+.inputError {
+  font-size: var(--font-size-sm);
+}
+
+.input {
+  border-radius: var(--radius-md);
+  background: var(--color-input-bg);
+  color: var(--color-input-text);
+  border: 0.0625rem solid var(--color-input-border);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.input::placeholder {
+  color: var(--color-input-placeholder);
+}
+
+.input:focus,
+.input:focus-within {
+  border-color: var(--color-input-border-focus);
+  box-shadow: 0 0 0 0.1875rem var(--color-input-focus-ring);
+}
+
+.dropdown {
+  background: var(--color-bg-surface);
+  border: 0.0625rem solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.option {
+  color: var(--color-text-primary);
+}
+
+.checkboxLabel {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+}
+
+.checkboxDescription {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.checkboxInput {
+  background: var(--color-bg-surface);
+  border-color: var(--color-border);
+}
+
+.checkboxIcon {
+  color: white;
+}

@@ -1,0 +1,299 @@
+.card {
+  height: 100%;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.header {
+  margin-top: 0.25rem;
+}
+
+.monthTitle {
+  min-width: 12rem;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.navButton {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.navButton:hover {
+  background: var(--color-bg-muted);
+  border-color: color-mix(
+    in srgb,
+    var(--color-primary) 35%,
+    var(--color-border)
+  );
+  transform: translateY(-0.0625rem);
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.weekday {
+  text-align: center;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.dayCell {
+  position: relative;
+  min-height: 6.5rem;
+  padding: 0.85rem;
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dayCell:hover {
+  transform: translateY(-0.0625rem);
+  background: var(--color-bg-muted);
+  border-color: color-mix(
+    in srgb,
+    var(--color-primary) 30%,
+    var(--color-border)
+  );
+  box-shadow: 0 0.375rem 1rem rgba(15, 23, 42, 0.12);
+}
+
+.dayCellSelected {
+  border-color: var(--color-primary);
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 10%,
+    var(--color-bg-surface)
+  );
+  box-shadow: 0 0 0 0.125rem
+    color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+.dayCellOutside {
+  opacity: 0.55;
+  background: color-mix(
+    in srgb,
+    var(--color-bg-surface) 80%,
+    var(--color-bg-app)
+  );
+}
+
+.dayTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+
+.dayNumber {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.countBadge {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding-inline: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 20%,
+    var(--color-bg-surface)
+  );
+  color: var(--color-primary);
+  border: 0.0625rem solid
+    color-mix(in srgb, var(--color-primary) 30%, transparent);
+  z-index: 1;
+}
+
+.dayIndicators {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.indicator,
+.legendDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.indicatorUpcoming {
+  background: #facc15;
+}
+
+.indicatorCompleted {
+  background: #22c55e;
+}
+
+.indicatorCancelled {
+  background: #f87171;
+}
+
+.indicatorRescheduled {
+  background: #60a5fa;
+}
+
+.weekdayWeekend {
+  color: #f87171;
+}
+
+.dayCellWeekend {
+  border-color: color-mix(in srgb, #f87171 45%, var(--color-border));
+}
+
+.dayCellWeekend:hover {
+  border-color: color-mix(in srgb, #f87171 65%, var(--color-border));
+}
+
+.legend {
+  padding-top: 0.25rem;
+}
+
+.legendLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 62rem) {
+  .dayCell {
+    min-height: 5.25rem;
+    padding: 0.7rem;
+  }
+
+  .monthTitle {
+    font-size: 1.6rem;
+    min-width: 9rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .wrapper {
+    gap: var(--space-md);
+  }
+
+  .weekdays,
+  .grid {
+    gap: 0.45rem;
+  }
+
+  .monthTitle {
+    min-width: 0;
+    font-size: 1.35rem;
+  }
+
+  .navButton {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .dayCell {
+    min-height: 4.5rem;
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+  }
+
+  .dayTop {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .dayNumber {
+    font-size: var(--font-size-md);
+  }
+
+  .countBadge {
+    top: 2.75rem;
+    right: 0.25rem;
+    min-width: 1.15rem;
+    height: 1.15rem;
+    padding-inline: 0.2rem;
+    font-size: 0.65rem;
+  }
+
+  .dayIndicators {
+    display: none;
+  }
+
+  .legend {
+    display: none;
+  }
+}
+:global(:root[data-larger-text]) .monthTitle {
+  font-size: calc(var(--font-size-2xl) + 0.25rem);
+}
+
+:global(:root[data-larger-text]) .weekday {
+  font-size: var(--font-size-md);
+}
+
+:global(:root[data-larger-text]) .dayNumber {
+  font-size: var(--font-size-xl);
+}
+
+:global(:root[data-larger-text]) .legendLabel {
+  font-size: var(--font-size-md);
+}
+
+:global(:root[data-larger-tap-targets]) .dayCell {
+  min-height: 7.5rem;
+  padding: 1rem;
+}
+
+:global(:root[data-larger-tap-targets]) .navButton {
+  width: 3rem;
+  height: 3rem;
+}
+
+:global(:root[data-high-contrast]) .dayCell {
+  background: var(--color-bg-surface);
+  border: 0.125rem solid var(--color-border);
+}
+
+:global(:root[data-high-contrast]) .dayCellSelected {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.125rem var(--color-primary);
+}

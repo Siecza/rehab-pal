@@ -1,0 +1,40 @@
+.card {
+    height: 100%;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+  }
+  
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.8rem 0.95rem;
+    border-radius: var(--radius-md);
+    background: rgba(47, 141, 228, 0.04);
+    border: 0.0625rem solid rgba(47, 141, 228, 0.12);
+    min-height: 4.75rem;
+    justify-content: center;
+  }
+  
+  .label {
+    font-size: 0.82rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-secondary);
+  }
+  
+  .value {
+    font-size: 0.98rem;
+    color: var(--color-text-primary);
+    line-height: 1.35;
+    word-break: break-word;
+  }
+  
+  @media (max-width: 62rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }

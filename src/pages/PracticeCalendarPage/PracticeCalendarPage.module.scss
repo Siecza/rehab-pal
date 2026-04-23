@@ -1,0 +1,67 @@
+.wrapper {
+  width: 100%;
+}
+
+.sideColumn {
+  height: 100%;
+}
+
+.calendarTopRow {
+  width: 100%;
+  align-items: center;
+}
+
+.filtersRow {
+  flex-wrap: wrap;
+}
+
+.filterSelect {
+  min-width: 14rem;
+}
+
+.filterInput {
+  border-radius: var(--radius-md);
+  background: var(--color-input-bg);
+  color: var(--color-input-text);
+  border: 0.0625rem solid var(--color-input-border);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.filterInput::placeholder {
+  color: var(--color-input-placeholder);
+}
+
+.filterInput:focus,
+.filterInput:focus-within {
+  border-color: var(--color-input-border-focus);
+  box-shadow: 0 0 0 0.1875rem var(--color-input-focus-ring);
+}
+
+.filterDropdown {
+  background: var(--color-bg-surface);
+  border: 0.0625rem solid var(--color-border);
+}
+
+.filterOption {
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 75rem) {
+  .calendarTopRow {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .filtersRow {
+    width: 100%;
+  }
+
+  .filterSelect {
+    min-width: 100%;
+  }
+}

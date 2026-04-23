@@ -1,0 +1,79 @@
+.wrapper {
+    width: 100%;
+  }
+  
+  .settingBlock {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+  
+  .settingLabel {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+  }
+  
+  .settingHint {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-base);
+  }
+  
+  .infoBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-muted);
+  }
+  
+  .settingValue {
+    font-size: var(--font-size-md);
+    color: var(--color-text-secondary);
+  }
+
+  .segmentedRoot {
+    background: var(--color-segmented-bg);
+    border: 0.0625rem solid var(--color-border);
+    padding: 0.25rem;
+    border-radius: var(--radius-pill);
+  }
+  
+  .segmentedControl {
+    border-radius: var(--radius-pill);
+  }
+  
+  .segmentedIndicator {
+    background: var(--color-segmented-indicator);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .segmentedLabel {
+    color: var(--color-segmented-text);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    transition: color 0.18s ease;
+  }
+  
+  .segmentedInnerLabel {
+    color: inherit;
+  }
+
+  :global(:root[data-larger-tap-targets]) .segmentedRoot {
+    min-height: 3.25rem;
+  }
+  
+  :global(:root[data-larger-text]) .segmentedLabel {
+    font-size: var(--font-size-md);
+  }
+  
+  :global(:root[data-high-contrast]) .segmentedRoot {
+    border: 0.125rem solid var(--color-border-strong);
+  }
+  
+  :global(:root[data-high-contrast]) .settingHint {
+    color: var(--color-text-secondary);
+  }

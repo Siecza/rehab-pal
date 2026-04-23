@@ -1,0 +1,185 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl);
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      var(--color-card-glow-primary),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 15%,
+      var(--color-card-glow-soft),
+      transparent 24%
+    ),
+    var(--color-bg-app);
+  overflow: hidden;
+}
+
+.backgroundGlow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      135deg,
+      transparent 0%,
+      rgba(47, 141, 228, 0.04) 48%,
+      transparent 100%
+    );
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 34rem;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-surface);
+  border: 0.0625rem solid var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+.brandHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  background:
+    radial-gradient(
+      circle at top right,
+      var(--color-card-glow-primary),
+      transparent 34%
+    ),
+    linear-gradient(
+      135deg,
+      var(--color-bg-surface) 0%,
+      var(--color-bg-muted) 100%
+    );
+  border-bottom: 0.0625rem solid var(--color-border);
+}
+
+.logoWrap {
+  width: 4.5rem;
+  height: 4.5rem;
+  min-width: 4.5rem;
+  border-radius: var(--radius-pill);
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0.5rem 1.25rem rgba(0, 0, 0, 0.14),
+    inset 0 0 0 0.0625rem rgba(255, 255, 255, 0.7);
+}
+
+.logo {
+  width: 2.6rem;
+  height: 2.6rem;
+  object-fit: contain;
+}
+
+.brandText {
+  min-width: 0;
+}
+
+.kicker {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.8rem, 2vw, 2.2rem);
+  color: var(--color-text-primary);
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin-top: var(--space-xs);
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-base);
+}
+
+.formPanel {
+  padding: var(--space-xl);
+}
+
+.inputLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-input-label);
+  margin-bottom: 0.375rem;
+}
+
+.input {
+  border-radius: var(--radius-md);
+  background: var(--color-input-bg);
+  color: var(--color-input-text);
+  border: 0.0625rem solid var(--color-input-border);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.input::placeholder {
+  color: var(--color-input-placeholder);
+}
+
+.input:focus,
+.input:focus-within {
+  border-color: var(--color-input-border-focus);
+  box-shadow: 0 0 0 0.1875rem var(--color-input-focus-ring);
+}
+
+.innerInput {
+  color: var(--color-input-text);
+}
+
+.signInButton {
+  margin-top: var(--space-xs);
+}
+
+.errorText {
+  font-size: var(--font-size-sm);
+  color: #ef4444;
+}
+
+@media (max-width: 48rem) {
+  .page {
+    padding: var(--space-md);
+  }
+
+  .brandHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+
+  .formPanel {
+    padding: var(--space-lg);
+  }
+
+  .logoWrap {
+    width: 4rem;
+    height: 4rem;
+    min-width: 4rem;
+  }
+
+  .logo {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}

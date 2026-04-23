@@ -1,0 +1,71 @@
+.button {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  border: 0.0625rem solid
+    color-mix(in srgb, var(--color-primary) 25%, var(--color-border));
+  transition: all 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-0.0625rem);
+  box-shadow: 0 0.5rem 1rem rgba(47, 141, 228, 0.15);
+}
+
+.content {
+  height: 5.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.iconButton {
+  width: 2.25rem;
+  height: 2.25rem;
+  min-width: 2.25rem;
+  border-radius: 999rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  color: var(--color-primary);
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+}
+
+.label {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.cardCompact .label {
+  font-size: var(--font-size-md);
+}
+
+.button:hover .iconButton {
+  transform: translateY(-0.0625rem);
+}
+
+.button:focus-visible {
+  outline: none;
+}
+
+.button:focus-visible .iconButton {
+  box-shadow:
+    0 0 0 0.1875rem var(--color-input-focus-ring),
+    0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 48rem) {
+  .wrapper {
+    min-height: 4.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .label {
+    font-size: var(--font-size-sm);
+  }
+}

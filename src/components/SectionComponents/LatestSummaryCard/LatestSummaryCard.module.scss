@@ -1,0 +1,96 @@
+.card {
+  height: 100%;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  height: 100%;
+}
+
+.headerRow {
+  margin-top: -0.125rem;
+}
+
+.dateLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.rangeLabel {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-top: 0.125rem;
+}
+
+.viewButton {
+  min-width: 8.5rem;
+}
+
+.summaryCard,
+.issueCard {
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border: 0.0625rem solid var(--color-border);
+}
+
+.summaryCard {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-primary) 12%, transparent) 0%,
+    color-mix(in srgb, var(--color-primary) 5%, transparent) 100%
+  );
+  border-color: color-mix(in srgb, var(--color-primary) 18%, var(--color-border));
+}
+
+.issueCard {
+  background: var(--color-surface-muted);
+  box-shadow: inset 0 0 0 0.0625rem rgba(255, 255, 255, 0.03);
+}
+
+.sectionLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.summaryText,
+.issueText {
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  line-height: 1.65;
+}
+
+.emptyState {
+  min-height: 12rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.emptyTitle {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.emptyText {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 48rem) {
+  .headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .viewButton {
+    width: 100%;
+    min-width: 0;
+  }
+}

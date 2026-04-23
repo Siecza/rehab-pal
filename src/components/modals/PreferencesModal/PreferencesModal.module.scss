@@ -1,0 +1,65 @@
+.content {
+  padding-top: var(--space-xs);
+}
+
+.sectionTitle {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.helperText {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-base);
+}
+
+.inputLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-input-label);
+  margin-bottom: 0.375rem;
+}
+
+.inputError {
+  font-size: var(--font-size-sm);
+}
+
+.input {
+  border-radius: var(--radius-md);
+  background: var(--color-input-bg);
+  color: var(--color-input-text);
+  border: 0.0625rem solid var(--color-input-border);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.input::placeholder {
+  color: var(--color-input-placeholder);
+}
+
+.input:focus,
+.input:focus-within {
+  border-color: var(--color-input-border-focus);
+  box-shadow: 0 0 0 0.1875rem var(--color-input-focus-ring);
+}
+
+:global(:root[data-larger-text]) .sectionTitle {
+  font-size: var(--font-size-lg);
+}
+
+:global(:root[data-larger-text]) .helperText,
+:global(:root[data-larger-text]) .inputLabel {
+  font-size: var(--font-size-md);
+}
+
+:global(:root[data-larger-tap-targets]) .input {
+  min-height: 3.25rem;
+}
+
+:global(:root[data-high-contrast]) .input {
+  border: 0.125rem solid var(--color-border-strong);
+  background: var(--color-bg-surface);
+}
