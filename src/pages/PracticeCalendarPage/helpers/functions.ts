@@ -2,10 +2,10 @@ import dayjs from 'dayjs'
 import type {
   ApiAppointment,
   AppointmentViewItem,
+  EditAppointmentFormValues,
+  RescheduleAppointmentFormValues,
 } from '../../../shared/types/appointment'
 import type { ApiUser } from '../../../shared/types/user'
-import type { EditAppointmentFormValues } from '../../../components/modals/EditAppointmentModal/EditAppointmentModal'
-import type { RescheduleAppointmentFormValues } from '../../../components/modals/RescheduleAppointmentModal/RescheduleAppointmentModal'
 
 export function getPatientOptions(users: ApiUser[]) {
   return users

@@ -1,9 +1,7 @@
 import dayjs from 'dayjs'
-import type { ApiAppointment, AppointmentStatus } from '../../../shared/types/appointment'
+import type { ApiAppointment, AppointmentStatus, EditAppointmentFormValues, RescheduleAppointmentFormValues } from '../../../shared/types/appointment'
 import type { ApiUser } from '../../../shared/types/user'
 import type { AuthUser } from '../../../shared/types/auth'
-import type { EditAppointmentFormValues } from '../../../components/modals/EditAppointmentModal/EditAppointmentModal'
-import type { RescheduleAppointmentFormValues } from '../../../components/modals/RescheduleAppointmentModal/RescheduleAppointmentModal'
 
 export type AppointmentViewItem = {
   id: string

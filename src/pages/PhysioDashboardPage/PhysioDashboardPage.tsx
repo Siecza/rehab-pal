@@ -1,5 +1,5 @@
 import dayjs from 'dayjs'
-import { useEffect, useMemo } from 'react'
+import { lazy, useEffect, useMemo } from 'react'
 import { Box, Grid, Loader, Stack, Text } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
 import {
@@ -21,10 +21,11 @@ import RecoveryTrendsCard from '../../components/SectionComponents/RecoveryTrend
 import SectionCard from '../../components/baseComponents/SectionCard/SectionCard'
 import PageTransition from '../../components/baseComponents/PageTransition/PageTransition'
 import NextPatientRehabCard from '../../components/SectionComponents/NextPatientRehabCard/NextPatientRehabCard'
-import EditRehabInfoModal from '../../components/modals/EditRehabInfoModal/EditRehabInfoModal'
-import InjuryHistoryModal from '../../components/modals/InjuryHistoryModal/InjuryHistoryModal'
 import BaseSelect from '../../components/baseComponents/BaseSelect/BaseSelect'
 import styles from './PhysioDashboardPage.module.scss'
+
+export const EditRehabInfoModal = lazy(() => import("../../components/modals/EditRehabInfoModal/EditRehabInfoModal"));
+export const InjuryHistoryModal = lazy(() => import("../../components/modals/InjuryHistoryModal/InjuryHistoryModal"));
 
 export default function PhysioDashboardPage() {
   const {

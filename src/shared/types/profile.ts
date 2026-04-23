@@ -1,63 +1,70 @@
-import type { RehabFormValues } from './rehab'
-import type { AccountFormValues, PersonalInfoFormValues } from './user'
+import type { RehabFormValues } from "./rehab";
+import type { AccountFormValues, PersonalInfoFormValues } from "./user";
 
 export type ProfileItem = {
-  label: string
-  value: string
-}
+  label: string;
+  value: string;
+};
 
 export type UserPreferencesViewValues = {
-  wellbeingRemindersEnabled: boolean
-  reminderWindowFrom: string
-  reminderWindowTo: string
-  appointmentNotifications: boolean
-}
+  wellbeingRemindersEnabled: boolean;
+  reminderWindowFrom: string;
+  reminderWindowTo: string;
+  appointmentNotifications: boolean;
+};
+
+export type PreferencesFormValues = {
+  wellbeingRemindersEnabled: boolean;
+  reminderWindowFrom: string;
+  reminderWindowTo: string;
+  appointmentNotifications: boolean;
+};
 
 export type ProfileViewContext =
-  | 'self'
-  | 'admin_managing_user'
-  | 'physio_managing_client'
+  | "self"
+  | "admin_managing_user"
+  | "physio_managing_client";
 
 export type UserProfilePermissions = {
-  canViewPersonalInfo: boolean
-  canEditPersonalInfo: boolean
+  canViewPersonalInfo: boolean;
+  canEditPersonalInfo: boolean;
 
-  canViewRehabInfo: boolean
-  canEditRehabInfo: boolean
-  canViewInjuryHistory: boolean
+  canViewRehabInfo: boolean;
+  canEditRehabInfo: boolean;
+  canViewInjuryHistory: boolean;
 
-  canViewPreferences: boolean
-  canEditPreferences: boolean
-  canEditOnlyappointmentNotifications: boolean
+  canViewPreferences: boolean;
+  canEditPreferences: boolean;
+  canEditOnlyappointmentNotifications: boolean;
 
-  canViewAccount: boolean
-  canEditAccount: boolean
+  canViewAccount: boolean;
+  canEditAccount: boolean;
 
-  canChangePassword: boolean
-  requireCurrentPasswordForPasswordChange: boolean
-}
+  canChangePassword: boolean;
+  requireCurrentPasswordForPasswordChange: boolean;
+};
 
 export type UserProfileViewData = {
-  userId: string
+  userId: string;
   header: {
-    fullName: string
-    subtitle: string
-  }
+    fullName: string;
+    subtitle: string;
+  };
   personalInfo: {
-    title: string
-    items: ProfileItem[]
-    formValues: PersonalInfoFormValues
-  }
+    title: string;
+    items: ProfileItem[];
+    formValues: PersonalInfoFormValues;
+  };
   rehabInfo: {
-    title: string
-    values: RehabFormValues
-  }
+    title: string;
+    values: RehabFormValues;
+  };
   preferences: {
-    title: string
-    values: UserPreferencesViewValues
-  }
+    title: string;
+    values: UserPreferencesViewValues;
+  };
   account: {
-    title: string
-    values: AccountFormValues
-  }
-}
+    title: string;
+    values: AccountFormValues;
+  };
+};

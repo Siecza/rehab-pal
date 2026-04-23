@@ -1,25 +1,22 @@
 import { Divider, Group, Stack, Text } from "@mantine/core";
-import { useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import { useForm } from "@mantine/form";
 import { showAppNotification } from "../../../shared/functions/AppNotifications/functions";
+import type { UserPreferencesViewValues } from "../../../shared/types";
 import BaseSwitch from "../../baseComponents/BaseSwitch/BaseSwitch";
 import BaseTimeInput from "../../baseComponents/BaseTimeInput/BaseTimeInput";
 import BaseModal from "../../baseComponents/baseModal/baseModal";
 import styles from "./PreferencesModal.module.scss";
-import ConfirmActionModal from "../ConfirmationActionModal/ConfirmActionModal";
 
-export type PreferencesFormValues = {
-  wellbeingRemindersEnabled: boolean;
-  reminderWindowFrom: string;
-  reminderWindowTo: string;
-  appointmentNotifications: boolean;
-};
+const ConfirmActionModal = lazy(
+  () => import("../ConfirmationActionModal/ConfirmActionModal")
+);
 
 type PreferencesModalProps = {
   opened: boolean;
   onClose: () => void;
-  initialValues: PreferencesFormValues;
-  onSave: (values: PreferencesFormValues) => void | Promise<void>;
+  initialValues: UserPreferencesViewValues;
+  onSave: (values: UserPreferencesViewValues) => void | Promise<void>;
   appointmentOnly?: boolean;
 };
 
@@ -35,7 +32,7 @@ export default function PreferencesModal({
   onSave,
   appointmentOnly = false,
 }: PreferencesModalProps) {
-  const form = useForm<PreferencesFormValues>({
+  const form = useForm<UserPreferencesViewValues>({
     initialValues,
     validate: {
       reminderWindowTo: (value, values) => {

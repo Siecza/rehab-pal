@@ -1,19 +1,15 @@
-import { useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import { Box, Stack } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { showAppNotification } from "../../../shared/functions/AppNotifications/functions";
+import type { RescheduleAppointmentFormValues } from "../../../shared/types/appointment";
 import BaseDateInput from "../../baseComponents/BaseDateInput/BaseDateInput";
 import BaseTimeInput from "../../baseComponents/BaseTimeInput/BaseTimeInput";
 import BaseNumberInput from "../../baseComponents/BaseNumberInput/BaseNumberInput";
 import BaseModal from "../../baseComponents/baseModal/baseModal";
 import styles from "./RescheduleAppointmentModal.module.scss";
-import ConfirmActionModal from "../ConfirmationActionModal/ConfirmActionModal";
 
-export type RescheduleAppointmentFormValues = {
-  date: Date | null;
-  time: string;
-  durationMinutes: number;
-};
+const ConfirmActionModal = lazy(() => import("../ConfirmationActionModal/ConfirmActionModal"));
 
 type RescheduleAppointmentModalProps = {
   opened: boolean;

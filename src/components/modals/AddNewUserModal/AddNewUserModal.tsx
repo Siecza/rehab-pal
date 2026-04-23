@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import { Box, PasswordInput, Stack } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import {
@@ -7,11 +7,12 @@ import {
 } from "./helpers/functions";
 import { showAppNotification } from "../../../shared/functions/AppNotifications/functions";
 import type { AddNewUserFormValues } from "../../../shared/types";
-import ConfirmActionModal from "../ConfirmationActionModal/ConfirmActionModal";
 import BaseInputField from "../../baseComponents/BaseInputField/BaseInputField";
 import BaseSwitch from "../../baseComponents/BaseSwitch/BaseSwitch";
 import BaseModal from "../../baseComponents/baseModal/baseModal";
 import styles from "./AddNewUserModal.module.scss";
+
+const ConfirmActionModal = lazy(() => import("../ConfirmationActionModal/ConfirmActionModal"));
 
 type AddNewUserModalProps = {
   opened: boolean;

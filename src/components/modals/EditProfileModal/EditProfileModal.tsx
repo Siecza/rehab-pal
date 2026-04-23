@@ -1,5 +1,5 @@
 import { Box, Stack } from "@mantine/core";
-import { useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import { useForm } from "@mantine/form";
 import { showAppNotification } from "../../../shared/functions/AppNotifications/functions";
 import type { PersonalInfoFormValues } from "../../../shared/types/user";
@@ -7,8 +7,11 @@ import BaseInputField from "../../baseComponents/BaseInputField/BaseInputField";
 import BaseDateInput from "../../baseComponents/BaseDateInput/BaseDateInput";
 import BaseNumberInput from "../../baseComponents/BaseNumberInput/BaseNumberInput";
 import BaseModal from "../../baseComponents/baseModal/baseModal";
-import ConfirmActionModal from "../ConfirmationActionModal/ConfirmActionModal";
 import styles from "./EditProfileModal.module.scss";
+
+const ConfirmActionModal = lazy(
+  () => import("../ConfirmationActionModal/ConfirmActionModal")
+);
 
 type EditProfileModalProps = {
   opened: boolean;

@@ -1,11 +1,14 @@
-import { useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import { Box, PasswordInput, Stack } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { showAppNotification } from "../../../shared/functions/AppNotifications/functions";
 import type { ChangePasswordFormValues } from "../../../shared/types";
 import BaseModal from "../../baseComponents/baseModal/baseModal";
-import ConfirmActionModal from "../ConfirmationActionModal/ConfirmActionModal";
 import styles from "./ChangePasswordModal.module.scss";
+
+const ConfirmActionModal = lazy(
+  () => import("../ConfirmationActionModal/ConfirmActionModal")
+);
 
 type ChangePasswordModalProps = {
   opened: boolean;

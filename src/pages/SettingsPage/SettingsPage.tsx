@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, useEffect, useMemo, useState } from "react";
 import { useBlocker } from "react-router-dom";
 import { Box, Grid, SegmentedControl, Stack, Text } from "@mantine/core";
 import {
@@ -17,7 +17,11 @@ import SectionCard from "../../components/baseComponents/SectionCard/SectionCard
 import BaseButton from "../../components/baseComponents/BaseButton/BaseButton";
 import BaseSwitch from "../../components/baseComponents/BaseSwitch/BaseSwitch";
 import styles from "./SettingsPage.module.scss";
-import ConfirmActionModal from "../../components/modals/ConfirmationActionModal/ConfirmActionModal";
+
+const ConfirmActionModal = lazy(
+  () =>
+    import("../../components/modals/ConfirmationActionModal/ConfirmActionModal")
+);
 
 function SettingsPageContent({
   user,

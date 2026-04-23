@@ -1,7 +1,7 @@
 import dayjs from 'dayjs'
 import { Box, Grid, Group, Loader, Stack, Text } from '@mantine/core'
 import { useDisclosure } from '@mantine/hooks'
-import { useMemo, useState } from 'react'
+import { lazy, useMemo, useState } from 'react'
 import { useAuth } from '../../shared/hooks/Auth/useAuth'
 import { useAppointments } from '../../shared/hooks/Appointments/useAppointments'
 import {
@@ -16,19 +16,19 @@ import {
   getSelectedDayAppointments,
   getUserAppointments,
 } from './helpers/functions'
-import type { EditAppointmentFormValues } from '../../components/modals/EditAppointmentModal/EditAppointmentModal'
-import type { RescheduleAppointmentFormValues } from '../../components/modals/RescheduleAppointmentModal/RescheduleAppointmentModal'
+import type { EditAppointmentFormValues, RescheduleAppointmentFormValues } from '../../shared/types/appointment'
 import AppointmentCalendar from '../../components/SectionComponents/AppointmentCalendar/AppointmentCalendar'
 import SelectedAppointmentCard from '../../components/SectionComponents/SelectedAppointmentCard/SelectedAppointmentCard'
 import SelectedAppointmentDetailsCard from '../../components/SectionComponents/SelectedAppointmentDetailsCard/SelectedAppointmentDetailsCard'
-import AppointmentDetailsModal from '../../components/modals/AppointmentDetailsModal/AppointmentDetailsModal'
-import CreateAppointmentModal from '../../components/modals/CreateAppointmentModal/CreateAppointmentModal'
-import EditAppointmentModal from '../../components/modals/EditAppointmentModal/EditAppointmentModal'
-import RescheduleAppointmentModal from '../../components/modals/RescheduleAppointmentModal/RescheduleAppointmentModal'
 import PageTransition from '../../components/baseComponents/PageTransition/PageTransition'
 import BaseButton from '../../components/baseComponents/BaseButton/BaseButton'
 import NextAppointmentSummaryCard from '../../components/SectionComponents/NextAppointmentSummaryCard/NextAppointmentSummaryCard'
 import styles from './AppointmentPage.module.scss'
+
+export const AppointmentDetailsModal = lazy(() => import("../../components/modals/AppointmentDetailsModal/AppointmentDetailsModal"));
+export const CreateAppointmentModal = lazy(() => import("../../components/modals/CreateAppointmentModal/CreateAppointmentModal"));
+export const EditAppointmentModal = lazy(() => import("../../components/modals/EditAppointmentModal/EditAppointmentModal"));
+export const RescheduleAppointmentModal = lazy(() => import("../../components/modals/RescheduleAppointmentModal/RescheduleAppointmentModal"));
 
 export default function AppointmentPage() {
   const { user } = useAuth()

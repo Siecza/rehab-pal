@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { lazy, useMemo } from "react";
 import { Grid, Loader, Stack, Text } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { useAuth } from "../../shared/hooks/Auth/useAuth";
@@ -10,9 +10,6 @@ import LatestSummaryCard from "../../components/SectionComponents/LatestSummaryC
 import NextAppointmentCard from "../../components/SectionComponents/NextAppointmentCard/NextAppointmentCard";
 import RecoveryTrendsCard from "../../components/SectionComponents/RecoveryTrendsCard/RecoveryTrendsCard";
 import StartEntryCard from "../../components/SectionComponents/StartEntryCard/StartEntryCard";
-import AppointmentDetailsModal from "../../components/modals/AppointmentDetailsModal/AppointmentDetailsModal";
-import StartDailyEntryModal from "../../components/modals/StartDailyEntryModal/StartDailyEntryModal";
-import ViewSummaryModal from "../../components/modals/ViewSummaryModal/ViewSummaryModal";
 import PageTransition from "../../components/baseComponents/PageTransition/PageTransition";
 import {
   getDashboardTrendData,
@@ -23,6 +20,20 @@ import {
   getSummaryEntries,
 } from "./helpers/functions";
 import styles from "./DashboardPage.module.scss";
+
+const AppointmentDetailsModal = lazy(
+  () =>
+    import(
+      "../../components/modals/AppointmentDetailsModal/AppointmentDetailsModal"
+    )
+);
+const StartDailyEntryModal = lazy(
+  () =>
+    import("../../components/modals/StartDailyEntryModal/StartDailyEntryModal")
+);
+const ViewSummaryModal = lazy(
+  () => import("../../components/modals/ViewSummaryModal/ViewSummaryModal")
+);
 
 export default function DashboardPage() {
   const [
@@ -124,8 +135,8 @@ export default function DashboardPage() {
           entries={latestSummaryEntries}
         />
 
-<Grid gutter="lg" align="stretch">
-  <Grid.Col span={{ base: 12, md: 12, lg: 4 }}>
+        <Grid gutter="lg" align="stretch">
+          <Grid.Col span={{ base: 12, md: 12, lg: 4 }}>
             <Stack gap="lg">
               <StartEntryCard
                 label={savingQuickEntry ? "Saving..." : "Start Daily Entry"}

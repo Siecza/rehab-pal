@@ -1,5 +1,5 @@
 import { Box, Group, Stack } from "@mantine/core";
-import { useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import { useForm } from "@mantine/form";
 import { showAppNotification } from "../../../shared/functions/AppNotifications/functions";
 import type { AccountFormValues } from "../../../shared/types";
@@ -7,8 +7,11 @@ import BaseInputField from "../../baseComponents/BaseInputField/BaseInputField";
 import BaseSwitch from "../../baseComponents/BaseSwitch/BaseSwitch";
 import BaseSelect from "../../baseComponents/BaseSelect/BaseSelect";
 import BaseModal from "../../baseComponents/baseModal/baseModal";
-import ConfirmActionModal from "../ConfirmationActionModal/ConfirmActionModal";
 import styles from "./EditAccountModal.module.scss";
+
+const ConfirmActionModal = lazy(
+  () => import("../ConfirmationActionModal/ConfirmActionModal")
+);
 
 type EditAccountModalProps = {
   opened: boolean;

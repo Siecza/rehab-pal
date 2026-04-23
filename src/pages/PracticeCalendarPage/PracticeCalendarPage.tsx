@@ -1,21 +1,6 @@
-import { Grid, Group, Loader, Stack, Text } from '@mantine/core'
-import { useDisclosure } from '@mantine/hooks'
-import dayjs from 'dayjs'
-import { useEffect, useMemo, useState } from 'react'
-import AppointmentCalendar from '../../components/SectionComponents/AppointmentCalendar/AppointmentCalendar'
-import SelectedAppointmentCard from '../../components/SectionComponents/SelectedAppointmentCard/SelectedAppointmentCard'
-import SelectedAppointmentDetailsCard from '../../components/SectionComponents/SelectedAppointmentDetailsCard/SelectedAppointmentDetailsCard'
-import CreateAppointmentModal from '../../components/modals/CreateAppointmentModal/CreateAppointmentModal'
-import EditAppointmentModal from '../../components/modals/EditAppointmentModal/EditAppointmentModal'
-import RescheduleAppointmentModal from '../../components/modals/RescheduleAppointmentModal/RescheduleAppointmentModal'
-import type { EditAppointmentFormValues } from '../../components/modals/EditAppointmentModal/EditAppointmentModal'
-import type { RescheduleAppointmentFormValues } from '../../components/modals/RescheduleAppointmentModal/RescheduleAppointmentModal'
-import PageTransition from '../../components/baseComponents/PageTransition/PageTransition'
-import BaseButton from '../../components/baseComponents/BaseButton/BaseButton'
-import { useAuth } from '../../shared/hooks/Auth/useAuth'
-import { useUserManagement } from '../../shared/hooks/UserManagement/useUserManagement'
-import { usePracticeCalendar } from '../../shared/hooks/PracticeCalendar/usePracticeCalendar'
-import styles from './PracticeCalendarPage.module.scss'
+import { Grid, Group, Loader, Stack, Text } from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
+import { lazy, useEffect, useMemo, useState } from "react";
 import {
   getAllPhysioOptions,
   getCanManageAppointment,
@@ -27,11 +12,42 @@ import {
   getSelectedAppointment,
   getSelectedDayAppointments,
   getStatusOptions,
-} from './helpers/functions'
-import BaseSelect from '../../components/baseComponents/BaseSelect/BaseSelect'
+} from "./helpers/functions";
+import { useAuth } from "../../shared/hooks/Auth/useAuth";
+import { useUserManagement } from "../../shared/hooks/UserManagement/useUserManagement";
+import { usePracticeCalendar } from "../../shared/hooks/PracticeCalendar/usePracticeCalendar";
+import dayjs from "dayjs";
+import AppointmentCalendar from "../../components/SectionComponents/AppointmentCalendar/AppointmentCalendar";
+import SelectedAppointmentCard from "../../components/SectionComponents/SelectedAppointmentCard/SelectedAppointmentCard";
+import SelectedAppointmentDetailsCard from "../../components/SectionComponents/SelectedAppointmentDetailsCard/SelectedAppointmentDetailsCard";
+import PageTransition from "../../components/baseComponents/PageTransition/PageTransition";
+import BaseButton from "../../components/baseComponents/BaseButton/BaseButton";
+import BaseSelect from "../../components/baseComponents/BaseSelect/BaseSelect";
+import styles from "./PracticeCalendarPage.module.scss";
+import type {
+  EditAppointmentFormValues,
+  RescheduleAppointmentFormValues,
+} from "../../shared/types/appointment";
+
+export const CreateAppointmentModal = lazy(
+  () =>
+    import(
+      "../../components/modals/CreateAppointmentModal/CreateAppointmentModal"
+    )
+);
+export const EditAppointmentModal = lazy(
+  () =>
+    import("../../components/modals/EditAppointmentModal/EditAppointmentModal")
+);
+export const RescheduleAppointmentModal = lazy(
+  () =>
+    import(
+      "../../components/modals/RescheduleAppointmentModal/RescheduleAppointmentModal"
+    )
+);
 
 export default function PracticeCalendarPage() {
-  const { user } = useAuth()
+  const { user } = useAuth();
   const {
     appointments,
     loading,
@@ -40,53 +56,53 @@ export default function PracticeCalendarPage() {
     editExistingAppointment,
     rescheduleExistingAppointment,
     cancelExistingAppointment,
-  } = usePracticeCalendar()
+  } = usePracticeCalendar();
 
   const {
     users,
     physiotherapistOptions,
     refreshUsers,
     refreshPhysiotherapists,
-  } = useUserManagement()
+  } = useUserManagement();
 
-  const isAdmin = user?.roles.includes('admin') ?? false
-  const isPhysio = user?.roles.includes('physio') ?? false
-  const canManageAppointments = isAdmin
+  const isAdmin = user?.roles.includes("admin") ?? false;
+  const isPhysio = user?.roles.includes("physio") ?? false;
+  const canManageAppointments = isAdmin;
 
   const [selectedDate, setSelectedDate] = useState<string>(
-    dayjs().format('YYYY-MM-DD')
-  )
-  const [selectedAppointmentId, setSelectedAppointmentId] = useState<string | null>(
-    null
-  )
-  const [selectedPhysioId, setSelectedPhysioId] = useState<string>('all')
-  const [selectedStatus, setSelectedStatus] = useState<string>('all')
+    dayjs().format("YYYY-MM-DD")
+  );
+  const [selectedAppointmentId, setSelectedAppointmentId] = useState<
+    string | null
+  >(null);
+  const [selectedPhysioId, setSelectedPhysioId] = useState<string>("all");
+  const [selectedStatus, setSelectedStatus] = useState<string>("all");
 
   const [createOpened, { open: openCreate, close: closeCreate }] =
-    useDisclosure(false)
+    useDisclosure(false);
   const [editOpened, { open: openEdit, close: closeEdit }] =
-    useDisclosure(false)
+    useDisclosure(false);
   const [rescheduleOpened, { open: openReschedule, close: closeReschedule }] =
-    useDisclosure(false)
+    useDisclosure(false);
 
   useEffect(() => {
-    void refreshUsers()
-    void refreshPhysiotherapists()
-  }, [refreshUsers, refreshPhysiotherapists])
+    void refreshUsers();
+    void refreshPhysiotherapists();
+  }, [refreshUsers, refreshPhysiotherapists]);
 
-  const patientOptions = useMemo(() => getPatientOptions(users), [users])
+  const patientOptions = useMemo(() => getPatientOptions(users), [users]);
 
   const allPhysioOptions = useMemo(
     () => getAllPhysioOptions(physiotherapistOptions),
     [physiotherapistOptions]
-  )
+  );
 
-  const statusOptions = useMemo(() => getStatusOptions(), [])
+  const statusOptions = useMemo(() => getStatusOptions(), []);
 
   const mappedAppointments = useMemo(
     () => getMappedAppointments(appointments),
     [appointments]
-  )
+  );
 
   const filteredAppointments = useMemo(
     () =>
@@ -96,12 +112,12 @@ export default function PracticeCalendarPage() {
         selectedStatus
       ),
     [mappedAppointments, selectedPhysioId, selectedStatus]
-  )
+  );
 
   const selectedDayAppointments = useMemo(
     () => getSelectedDayAppointments(filteredAppointments, selectedDate),
     [filteredAppointments, selectedDate]
-  )
+  );
 
   const selectedAppointment = useMemo(
     () =>
@@ -111,54 +127,54 @@ export default function PracticeCalendarPage() {
         selectedAppointmentId
       ),
     [filteredAppointments, selectedDayAppointments, selectedAppointmentId]
-  )
+  );
 
   const canManageSelectedAppointment = useMemo(
     () => getCanManageAppointment(canManageAppointments, selectedAppointment),
     [canManageAppointments, selectedAppointment]
-  )
+  );
 
   const editInitialValues: EditAppointmentFormValues = useMemo(
     () => getEditInitialValues(selectedAppointment),
     [selectedAppointment]
-  )
+  );
 
   const rescheduleInitialValues: RescheduleAppointmentFormValues = useMemo(
     () => getRescheduleInitialValues(selectedAppointment),
     [selectedAppointment]
-  )
+  );
 
   const handleSelectAppointment = (appointmentId: string) => {
-    setSelectedAppointmentId(appointmentId)
-  }
+    setSelectedAppointmentId(appointmentId);
+  };
 
   const handleCreateAppointment = async (values: {
-    patientId: string
-    physiotherapistId: string
-    date: Date | null
-    time: string
-    durationMinutes: number
-    type: string
-    notes: string
+    patientId: string;
+    physiotherapistId: string;
+    date: Date | null;
+    time: string;
+    durationMinutes: number;
+    type: string;
+    notes: string;
   }) => {
-    await createNewAppointment(values)
-    closeCreate()
-  }
+    await createNewAppointment(values);
+    closeCreate();
+  };
 
   const handleEditAppointment = async (values: EditAppointmentFormValues) => {
     if (!selectedAppointment) {
-      throw new Error('No appointment selected')
+      throw new Error("No appointment selected");
     }
 
-    await editExistingAppointment(selectedAppointment.id, values)
-    closeEdit()
-  }
+    await editExistingAppointment(selectedAppointment.id, values);
+    closeEdit();
+  };
 
   const handleRescheduleAppointment = async (
     values: RescheduleAppointmentFormValues
   ) => {
     if (!selectedAppointment) {
-      throw new Error('No appointment selected')
+      throw new Error("No appointment selected");
     }
 
     await rescheduleExistingAppointment(
@@ -166,17 +182,17 @@ export default function PracticeCalendarPage() {
       selectedAppointment.type,
       selectedAppointment.notes,
       values
-    )
+    );
 
-    closeReschedule()
-  }
+    closeReschedule();
+  };
 
   const handleCancelAppointment = async (appointmentId: string) => {
-    await cancelExistingAppointment(appointmentId)
-  }
+    await cancelExistingAppointment(appointmentId);
+  };
 
   if (!isAdmin && !isPhysio) {
-    return <Text>Access denied.</Text>
+    return <Text>Access denied.</Text>;
   }
 
   if (loading) {
@@ -186,7 +202,7 @@ export default function PracticeCalendarPage() {
           <Loader size="sm" />
         </Stack>
       </PageTransition>
-    )
+    );
   }
 
   if (error) {
@@ -196,7 +212,7 @@ export default function PracticeCalendarPage() {
           <Text c="red">{error}</Text>
         </Stack>
       </PageTransition>
-    )
+    );
   }
 
   return (
@@ -241,7 +257,7 @@ export default function PracticeCalendarPage() {
                 <Group gap="md" className={styles.filtersRow}>
                   <BaseSelect
                     value={selectedPhysioId}
-                    onChange={(value) => setSelectedPhysioId(value ?? 'all')}
+                    onChange={(value) => setSelectedPhysioId(value ?? "all")}
                     data={allPhysioOptions}
                     className={styles.filterSelect}
                     placeholder="Filter by physio"
@@ -254,7 +270,7 @@ export default function PracticeCalendarPage() {
 
                   <BaseSelect
                     value={selectedStatus}
-                    onChange={(value) => setSelectedStatus(value ?? 'all')}
+                    onChange={(value) => setSelectedStatus(value ?? "all")}
                     data={statusOptions}
                     className={styles.filterSelect}
                     placeholder="Filter by status"
@@ -267,7 +283,9 @@ export default function PracticeCalendarPage() {
                 </Group>
 
                 {isAdmin && (
-                  <BaseButton onClick={openCreate}>Create Appointment</BaseButton>
+                  <BaseButton onClick={openCreate}>
+                    Create Appointment
+                  </BaseButton>
                 )}
               </Group>
 
@@ -303,7 +321,7 @@ export default function PracticeCalendarPage() {
                 onCancel={
                   canManageSelectedAppointment && selectedAppointment
                     ? async () => {
-                        await handleCancelAppointment(selectedAppointment.id)
+                        await handleCancelAppointment(selectedAppointment.id);
                       }
                     : undefined
                 }
@@ -313,5 +331,5 @@ export default function PracticeCalendarPage() {
         </Grid>
       </Stack>
     </PageTransition>
-  )
+  );
 }

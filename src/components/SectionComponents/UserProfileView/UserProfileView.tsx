@@ -1,51 +1,68 @@
-import { Box, Grid, Stack } from '@mantine/core'
-import { useDisclosure } from '@mantine/hooks'
+import { Box, Grid, Stack } from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
+import { lazy } from "react";
 import {
   IconEdit,
   IconKey,
   IconNotes,
   IconSettings,
-} from '@tabler/icons-react'
+} from "@tabler/icons-react";
 import type {
   AccountFormValues,
   ChangePasswordFormValues,
   PersonalInfoFormValues,
-  PhysiotherapistOption
-} from '../../../shared/types/user'
+  PhysiotherapistOption,
+} from "../../../shared/types/user";
 import type {
   UserProfilePermissions,
   UserProfileViewData,
   UserPreferencesViewValues,
-} from '../../../shared/types/profile'
-import { getAccountItems, getPreferencesItems, getRehabItems, getSelectedPhysioLabel } from './helpers/functions'
-import type { RehabFormValues } from '../../../shared/types/rehab'
-import PageTransition from '../../baseComponents/PageTransition/PageTransition'
-import BaseButton from '../../baseComponents/BaseButton/BaseButton'
-import ProfileDetailsCard from '../ProfileDetailsCard/ProfileDetailsCard'
-import ProfileHeaderCard from '../ProfileHeaderCard/ProfileHeaderCard'
-import ChangePasswordModal from '../../modals/ChangePasswordModal/ChangePasswordModal'
-import EditProfileModal from '../../modals/EditProfileModal/EditProfileModal'
-import EditRehabInfoModal from '../../modals/EditRehabInfoModal/EditRehabInfoModal'
-import InjuryHistoryModal from '../../modals/InjuryHistoryModal/InjuryHistoryModal'
-import PreferencesModal from '../../modals/PreferencesModal/PreferencesModal'
-import EditAccountModal from '../../modals/EditAccountModal/EditAccountModal'
-import styles from './UserProfileView.module.scss'
+} from "../../../shared/types/profile";
+import {
+  getAccountItems,
+  getPreferencesItems,
+  getRehabItems,
+  getSelectedPhysioLabel,
+} from "./helpers/functions";
+import type { RehabFormValues } from "../../../shared/types/rehab";
+import PageTransition from "../../baseComponents/PageTransition/PageTransition";
+import BaseButton from "../../baseComponents/BaseButton/BaseButton";
+import ProfileDetailsCard from "../ProfileDetailsCard/ProfileDetailsCard";
+import ProfileHeaderCard from "../ProfileHeaderCard/ProfileHeaderCard";
+import styles from "./UserProfileView.module.scss";
+
+export const ChangePasswordModal = lazy(
+  () => import("../../modals/ChangePasswordModal/ChangePasswordModal")
+);
+export const EditProfileModal = lazy(
+  () => import("../../modals/EditProfileModal/EditProfileModal")
+);
+export const EditRehabInfoModal = lazy(
+  () => import("../../modals/EditRehabInfoModal/EditRehabInfoModal")
+);
+export const InjuryHistoryModal = lazy(
+  () => import("../../modals/InjuryHistoryModal/InjuryHistoryModal")
+);
+export const PreferencesModal = lazy(
+  () => import("../../modals/PreferencesModal/PreferencesModal")
+);
+export const EditAccountModal = lazy(
+  () => import("../../modals/EditAccountModal/EditAccountModal")
+);
 
 type UserProfileViewProps = {
-  profile: UserProfileViewData
-  permissions: UserProfilePermissions
-  physiotherapistOptions?: PhysiotherapistOption[]
-  onOpenRehabModal?: () => Promise<unknown> | void
-  onSavePersonalInfo?: (values: PersonalInfoFormValues) => Promise<void> | void
+  profile: UserProfileViewData;
+  permissions: UserProfilePermissions;
+  physiotherapistOptions?: PhysiotherapistOption[];
+  onOpenRehabModal?: () => Promise<unknown> | void;
+  onSavePersonalInfo?: (values: PersonalInfoFormValues) => Promise<void> | void;
   onSavePreferences?: (
     values: UserPreferencesViewValues
-  ) => Promise<void> | void
-  onSaveRehabInfo?: (values: RehabFormValues) => Promise<void> | void
-  onSaveAccountInfo?: (values: AccountFormValues) => Promise<void> | void
-  onChangePassword?: (
-    values: ChangePasswordFormValues
-  ) => Promise<void> | void
-}
+  ) => Promise<void> | void;
+  onSaveRehabInfo?: (values: RehabFormValues) => Promise<void> | void;
+  onSaveAccountInfo?: (values: AccountFormValues) => Promise<void> | void;
+  onChangePassword?: (values: ChangePasswordFormValues) => Promise<void> | void;
+};
 
 export default function UserProfileView({
   profile,
@@ -58,32 +75,37 @@ export default function UserProfileView({
   onSaveAccountInfo,
   onChangePassword,
 }: UserProfileViewProps) {
-  const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false)
-  const [preferencesOpened, { open: openPreferences, close: closePreferences }] =
-    useDisclosure(false)
+  const [editOpened, { open: openEdit, close: closeEdit }] =
+    useDisclosure(false);
+  const [
+    preferencesOpened,
+    { open: openPreferences, close: closePreferences },
+  ] = useDisclosure(false);
   const [rehabOpened, { open: openRehab, close: closeRehab }] =
-    useDisclosure(false)
-  const [injuryHistoryOpened, { open: openInjuryHistory, close: closeInjuryHistory }] =
-    useDisclosure(false)
+    useDisclosure(false);
+  const [
+    injuryHistoryOpened,
+    { open: openInjuryHistory, close: closeInjuryHistory },
+  ] = useDisclosure(false);
   const [accountOpened, { open: openAccount, close: closeAccount }] =
-    useDisclosure(false)
+    useDisclosure(false);
   const [passwordOpened, { open: openPassword, close: closePassword }] =
-    useDisclosure(false)
+    useDisclosure(false);
 
-  const preferencesValues = profile.preferences.values
-  const rehabInfo = profile.rehabInfo.values
-  const accountInfo = profile.account.values
+  const preferencesValues = profile.preferences.values;
+  const rehabInfo = profile.rehabInfo.values;
+  const accountInfo = profile.account.values;
 
-  const preferencesItems = getPreferencesItems(permissions, preferencesValues)
+  const preferencesItems = getPreferencesItems(permissions, preferencesValues);
 
   const selectedPhysioLabel = getSelectedPhysioLabel(
     physiotherapistOptions,
     rehabInfo.physiotherapist
-  )
+  );
 
-  const rehabItems = getRehabItems(rehabInfo, selectedPhysioLabel)
+  const rehabItems = getRehabItems(rehabInfo, selectedPhysioLabel);
 
-  const accountItems = getAccountItems(accountInfo)
+  const accountItems = getAccountItems(accountInfo);
 
   const personalInfoActions = permissions.canEditPersonalInfo ? (
     <BaseButton
@@ -95,7 +117,7 @@ export default function UserProfileView({
     >
       Edit Details
     </BaseButton>
-  ) : undefined
+  ) : undefined;
 
   const rehabActions =
     permissions.canViewInjuryHistory || permissions.canEditRehabInfo ? (
@@ -119,15 +141,15 @@ export default function UserProfileView({
             variant="light"
             leftSection={<IconEdit size={16} />}
             onClick={async () => {
-              await onOpenRehabModal?.()
-              openRehab()
+              await onOpenRehabModal?.();
+              openRehab();
             }}
           >
             Edit Rehab
           </BaseButton>
         )}
       </Box>
-    ) : undefined
+    ) : undefined;
 
   const preferencesActions = permissions.canEditPreferences ? (
     <BaseButton
@@ -139,7 +161,7 @@ export default function UserProfileView({
     >
       Manage
     </BaseButton>
-  ) : undefined
+  ) : undefined;
 
   const accountActions =
     permissions.canChangePassword || permissions.canEditAccount ? (
@@ -168,7 +190,7 @@ export default function UserProfileView({
           </BaseButton>
         )}
       </Box>
-    ) : undefined
+    ) : undefined;
 
   return (
     <PageTransition routeKey="profile">
@@ -197,7 +219,7 @@ export default function UserProfileView({
             initialValues={preferencesValues}
             appointmentOnly={permissions.canEditOnlyappointmentNotifications}
             onSave={async (values) => {
-              await onSavePreferences?.(values)
+              await onSavePreferences?.(values);
             }}
           />
         )}
@@ -209,7 +231,7 @@ export default function UserProfileView({
             initialValues={rehabInfo}
             physiotherapistOptions={physiotherapistOptions}
             onSave={async (values) => {
-              await onSaveRehabInfo?.(values)
+              await onSaveRehabInfo?.(values);
             }}
           />
         )}
@@ -228,7 +250,7 @@ export default function UserProfileView({
             onClose={closeAccount}
             initialValues={accountInfo}
             onSave={async (values) => {
-              await onSaveAccountInfo?.(values)
+              await onSaveAccountInfo?.(values);
             }}
           />
         )}
@@ -241,7 +263,7 @@ export default function UserProfileView({
               permissions.requireCurrentPasswordForPasswordChange
             }
             onSave={async (values) => {
-              await onChangePassword?.(values)
+              await onChangePassword?.(values);
             }}
           />
         )}
@@ -294,5 +316,5 @@ export default function UserProfileView({
         </Grid>
       </Stack>
     </PageTransition>
-  )
+  );
 }

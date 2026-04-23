@@ -10,11 +10,8 @@ import {
 } from '../../api/appointments'
 import { getCurrentPhysioClients } from '../../api/users'
 import { AppointmentsContext } from '../../hooks/Appointments/AppointmentsContext'
-import type { ApiAppointment } from '../../types/appointment'
+import type { ApiAppointment, CreateAppointmentFormValues, EditAppointmentFormValues, RescheduleAppointmentFormValues } from '../../types/appointment'
 import type { ApiUser } from '../../types/user'
-import type { CreateAppointmentFormValues } from '../../../components/modals/CreateAppointmentModal/CreateAppointmentModal'
-import type { EditAppointmentFormValues } from '../../../components/modals/EditAppointmentModal/EditAppointmentModal'
-import type { RescheduleAppointmentFormValues } from '../../../components/modals/RescheduleAppointmentModal/RescheduleAppointmentModal'
 
 type Props = {
   children: React.ReactNode

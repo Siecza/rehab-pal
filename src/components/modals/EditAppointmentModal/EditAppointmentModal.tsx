@@ -1,17 +1,16 @@
-import { useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import { Box, Stack } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { showAppNotification } from "../../../shared/functions/AppNotifications/functions";
+import type { EditAppointmentFormValues } from "../../../shared/types/appointment";
 import BaseInputField from "../../baseComponents/BaseInputField/BaseInputField";
 import BaseTextarea from "../../baseComponents/BaseTextarea/BaseTextarea";
 import BaseModal from "../../baseComponents/baseModal/baseModal";
-import ConfirmActionModal from "../ConfirmationActionModal/ConfirmActionModal";
 import styles from "./EditAppointmentModal.module.scss";
 
-export type EditAppointmentFormValues = {
-  type: string;
-  notes: string;
-};
+const ConfirmActionModal = lazy(
+  () => import("../ConfirmationActionModal/ConfirmActionModal")
+);
 
 type EditAppointmentModalProps = {
   opened: boolean;

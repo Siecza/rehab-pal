@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, useEffect, useMemo, useState } from "react";
 import { Box, Group, SegmentedControl, Slider, Text } from "@mantine/core";
 import type { QuickEntryValues } from "../../../shared/types/quickEntry";
 import type { ApiEntry } from "../../../shared/types/entry";
 import BaseModal from "../../baseComponents/baseModal/baseModal";
-import ConfirmActionModal from "../ConfirmationActionModal/ConfirmActionModal";
 import styles from "./StartDailyEntryModal.module.scss";
+
+const ConfirmActionModal = lazy(() => import("../ConfirmationActionModal/ConfirmActionModal"));
 
 type StartDailyEntryModalProps = {
   opened: boolean;

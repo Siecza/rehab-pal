@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import { Box, Group, Stack } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { showAppNotification } from "../../../shared/functions/AppNotifications/functions";
@@ -9,7 +9,10 @@ import BaseDateInput from "../../baseComponents/BaseDateInput/BaseDateInput";
 import BaseCheckbox from "../../baseComponents/BaseCheckbox/BaseCheckbox";
 import BaseModal from "../../baseComponents/baseModal/baseModal";
 import styles from "./EditRehabInfoModal.module.scss";
-import ConfirmActionModal from "../ConfirmationActionModal/ConfirmActionModal";
+
+const ConfirmActionModal = lazy(
+  () => import("../ConfirmationActionModal/ConfirmActionModal")
+);
 
 type PhysiotherapistSelectOption = {
   value: string;

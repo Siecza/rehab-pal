@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import { Box, Stack } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { showAppNotification } from "../../../shared/functions/AppNotifications/functions";
+import type { CreateAppointmentFormValues, SelectOption } from "../../../shared/types/appointment";
 import BaseInputField from "../../baseComponents/BaseInputField/BaseInputField";
 import BaseSelect from "../../baseComponents/BaseSelect/BaseSelect";
 import BaseTextarea from "../../baseComponents/BaseTextarea/BaseTextarea";
@@ -10,22 +11,9 @@ import BaseTimeInput from "../../baseComponents/BaseTimeInput/BaseTimeInput";
 import BaseNumberInput from "../../baseComponents/BaseNumberInput/BaseNumberInput";
 import BaseModal from "../../baseComponents/baseModal/baseModal";
 import styles from "./CreateAppointmentModal.module.scss";
-import ConfirmActionModal from "../ConfirmationActionModal/ConfirmActionModal";
 
-export type CreateAppointmentFormValues = {
-  patientId: string;
-  physiotherapistId: string;
-  date: Date | null;
-  time: string;
-  durationMinutes: number;
-  type: string;
-  notes: string;
-};
+const ConfirmActionModal = lazy(() => import("../ConfirmationActionModal/ConfirmActionModal"));
 
-type SelectOption = {
-  value: string;
-  label: string;
-};
 
 type CreateAppointmentModalProps = {
   opened: boolean;

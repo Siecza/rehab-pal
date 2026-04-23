@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, useEffect, useRef, useState } from "react";
 import { Box, Group, Loader, ScrollArea, Stack, Text } from "@mantine/core";
 import {
   createRehabNoteByUserId,
@@ -11,7 +11,8 @@ import BaseButton from "../../baseComponents/BaseButton/BaseButton";
 import BaseTextarea from "../../baseComponents/BaseTextarea/BaseTextarea";
 import BaseModal from "../../baseComponents/baseModal/baseModal";
 import styles from "./InjuryHistoryModal.module.scss";
-import ConfirmActionModal from "../ConfirmationActionModal/ConfirmActionModal";
+
+const ConfirmActionModal = lazy(() => import("../ConfirmationActionModal/ConfirmActionModal"));
 
 type InjuryHistoryModalProps = {
   opened: boolean;

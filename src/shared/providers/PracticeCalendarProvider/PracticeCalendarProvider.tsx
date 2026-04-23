@@ -7,10 +7,7 @@ import {
   updateAppointmentDetails,
 } from '../../api/appointments'
 import { PracticeCalendarContext } from '../../hooks/PracticeCalendar/PracticeCalendarContext'
-import type { ApiAppointment } from '../../types/appointment'
-import type { CreateAppointmentFormValues } from '../../../components/modals/CreateAppointmentModal/CreateAppointmentModal'
-import type { EditAppointmentFormValues } from '../../../components/modals/EditAppointmentModal/EditAppointmentModal'
-import type { RescheduleAppointmentFormValues } from '../../../components/modals/RescheduleAppointmentModal/RescheduleAppointmentModal'
+import type { ApiAppointment, CreateAppointmentFormValues, EditAppointmentFormValues, RescheduleAppointmentFormValues } from '../../types/appointment'
 
 type Props = {
   children: React.ReactNode

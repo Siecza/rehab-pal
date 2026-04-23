@@ -1,26 +1,29 @@
 import { Box, Loader, Text } from "@mantine/core";
 import { IconPlus, IconSearch } from "@tabler/icons-react";
-import { useMemo, useState } from "react";
+import { lazy, useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { PATHS } from "../../shared/constants/routes";
 import {
   mapUsersToRows,
   userTableHeaders,
 } from "../../shared/constants/userTable";
-import { useUserManagement } from "../../shared/hooks/UserManagement/useUserManagement";
-import { useAuth } from "../../shared/hooks/Auth/useAuth";
-import { DataTable } from "../../components/SectionComponents/DataTable/DataTable";
 import {
   getFilteredUserRows,
   getResultsLabel,
 } from "../../shared/functions/UserManagementFunctions/functions";
+import { useUserManagement } from "../../shared/hooks/UserManagement/useUserManagement";
+import { useAuth } from "../../shared/hooks/Auth/useAuth";
+import { DataTable } from "../../components/SectionComponents/DataTable/DataTable";
 import type { AddNewUserFormValues } from "../../shared/types";
 import PageTransition from "../../components/baseComponents/PageTransition/PageTransition";
 import BaseInputField from "../../components/baseComponents/BaseInputField/BaseInputField";
 import BaseButton from "../../components/baseComponents/BaseButton/BaseButton";
 import BaseSwitch from "../../components/baseComponents/BaseSwitch/BaseSwitch";
-import AddNewUserModal from "../../components/modals/AddNewUserModal/AddNewUserModal";
 import styles from "./UserManagementPage.module.scss";
+
+const AddNewUserModal = lazy(
+  () => import("../../components/modals/AddNewUserModal/AddNewUserModal")
+);
 
 export default function UserManagementPage() {
   const [search, setSearch] = useState("");
